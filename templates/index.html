@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub — Premium Event Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="topbar">
+    <a href="#" class="brand" data-page="home">
+      <span class="brand-mark">E</span>
+      <span class="brand-text">EventHub</span>
+    </a>
+
+    <nav class="nav-links">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="events">Events</button>
+      <button class="nav-link" data-page="book">Book</button>
+      <button class="nav-link" data-page="history">History</button>
+      <button class="nav-link" data-page="assistant">AI Assistant</button>
+      <button class="nav-link" data-page="contact">Contact</button>
+      <button class="nav-link" data-page="login" id="login-nav">Login</button>
+      <button class="nav-link" data-page="register" id="register-nav">Register</button>
+      <button class="nav-link" id="logout-nav" hidden>Logout</button>
+      <button class="nav-link" data-page="admin">Admin</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section id="home-page" class="page active">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Premium event experiences</p>
+          <h1>Book, manage, and enjoy elite events with EventHub.</h1>
+          <p>Modern registration, QR check-in, and an AI assistant all in one elegant experience.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-page="events">Explore Events</button>
+            <button class="btn btn-secondary" data-page="assistant">Meet the AI Assistant</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-ring ring-a"></div>
+          <div class="hero-ring ring-b"></div>
+          <div class="hero-panel">
+            <h3>Next Highlight</h3>
+            <p id="hero-next-event">Loading...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Upcoming Events</h2>
+          <a class="text-link" data-page="events">View all</a>
+        </div>
+        <div id="home-events" class="grid cards"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Core Features</h2>
+        </div>
+        <div class="grid feature-grid">
+          <article class="feature-card card">
+            <h3>Event Registration</h3>
+            <p>Reserve your seat in minutes with instant confirmation.</p>
+          </article>
+          <article class="feature-card card">
+            <h3>QR Check-In</h3>
+            <p>Fast and secure attendee entry with mobile-ready QR codes.</p>
+          </article>
+          <article class="feature-card card">
+            <h3>AI Assistant</h3>
+            <p>Get instant answers about schedules, prices, speakers, and more.</p>
+          </article>
+          <article class="feature-card card">
+            <h3>Email Confirmation</h3>
+            <p>Stay informed with your booking confirmation and QR details.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Featured Speakers</h2>
+        </div>
+        <div id="speakers-grid" class="grid speaker-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Past Moments</h2>
+        </div>
+        <div class="grid gallery-grid">
+          <div class="gallery-card card"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Event crowd" /></div>
+          <div class="gallery-card card"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Conference stage" /></div>
+          <div class="gallery-card card"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Audience experience" /></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="events-page" class="page">
+      <section class="section">
+        <div class="section-head">
+          <h2>Discover Events</h2>
+          <p>Choose from our premium calendar of experiences.</p>
+        </div>
+        <div id="events-list" class="grid cards"></div>
+      </section>
+    </section>
+
+    <section id="login-page" class="page">
+      <div class="auth-card card">
+        <h2>Welcome back</h2>
+        <p>Login to book and view your history.</p>
+        <form id="login-form" class="form-stack">
+          <input type="email" id="login-email" placeholder="Email" required />
+          <input type="password" id="login-password" placeholder="Password" required />
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+        <p class="form-hint">Not registered yet? <a class="text-link" data-page="register">Create an account</a></p>
+        <div id="login-message" class="message"></div>
+      </div>
+    </section>
+
+    <section id="register-page" class="page">
+      <div class="auth-card card">
+        <h2>Create your EventHub account</h2>
+        <p>Register to unlock bookings with EventHub.</p>
+        <form id="register-form" class="form-stack">
+          <input type="text" id="register-name" placeholder="Full Name" required />
+          <input type="email" id="register-email" placeholder="Email" required />
+          <input type="tel" maxlength="10" minlength="10" id="f-phone" placeholder="Phone" required />
+          <input type="password" id="register-password" placeholder="Password" required />
+          <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+        <p class="form-hint">Already have an account? <a class="text-link" data-page="login">Login</a></p>
+        <div id="register-message" class="message"></div>
+      </div>
+    </section>
+
+    <section id="book-page" class="page">
+      <div class="auth-card card">
+        <div class="book-form-card">
+          <h2>🎟️ Book Your Ticket</h2>
+          <p>Reserve your seat and receive a QR confirmation instantly.</p>
+
+          <div class="user-info-box" id="book-user-info"></div>
+
+          <form id="booking-form" class="form-stack">
+            <div class="form-group">
+              <label>Select Event *</label>
+              <select id="book-event" required>
+                <option value="">-- Choose an Event --</option>
+                <option value="Tech Innovation Summit 2026">Tech Innovation Summit 2026 — 15 July 2026</option>
+                <option value="AI & Data Science Workshop">AI & Data Science Workshop — 20 July 2026</option>
+                <option value="Startup Networking Meet">Startup Networking Meet — 25 July 2026</option>
+                <option value="Music & Arts Festival 2026">Music & Arts Festival 2026 — 10 Aug 2026</option>
+                <option value="Cybersecurity Conference">Cybersecurity Conference — 18 Aug 2026</option>
+                <option value="Entrepreneurship Bootcamp">Entrepreneurship Bootcamp — 5 Sep 2026</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Ticket Type *</label>
+              <select id="book-ticket" required>
+                <option value="">-- Choose Ticket Type --</option>
+                <option value="General">General Pass — ₹500</option>
+                <option value="Student">Student Pass — ₹300</option>
+                <option value="VIP">VIP Pass — ₹1000</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date" id="book-date" required min="2026-07-15" style="background:#1a1a2e; color:#fff; border:1px solid #f59e0b; padding:12px; border-radius:8px; width:100%; font-size:1rem;" />
+            </div>
+
+            <div class="form-group">
+              <label>Preferred Time *</label>
+              <select id="book-time" required>
+                <option value="">-- Select Time Slot --</option>
+                <option value="9:00 AM">9:00 AM</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="3:00 PM">3:00 PM</option>
+                <option value="4:00 PM">4:00 PM</option>
+                <option value="5:00 PM">5:00 PM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Voucher Code (optional)</label>
+              <input type="text" id="book-voucher" placeholder="e.g. WELCOME10 / FREEVIP" style="background:#1a1a2e; color:#fff; border:1px solid #555; padding:12px; border-radius:8px; width:100%; font-size:1rem;" />
+            </div>
+
+            <p id="book-error" style="color:#ef4444; display:none; padding:10px; background:rgba(239,68,68,.1); border-radius:8px; margin-top:8px;"></p>
+
+            <button 
+                id="book-submit-btn"
+                onclick="submitBooking()"
+                type="button"
+                style="width:100%; padding:15px; margin-top:16px;
+                       background:linear-gradient(135deg,#f59e0b,#d97706);
+                       color:#000; font-size:1.1rem; font-weight:700;
+                       border:none; border-radius:10px; cursor:pointer;">
+                Book Now 🎟️
+            </button>
+          </form>
+        </div>
+        <div id="booking-message" class="message"></div>
+        <div id="booking-confirmation" class="message" hidden></div>
+        <div class="qr-wrapper" id="qr-wrapper" hidden>
+            <p class="qr-label">
+                📱 Your QR Code — Show at Entry Gate
+            </p>
+            <img 
+                id="qr-img" 
+                src="" 
+                alt="QR Code" 
+                class="qr-img"
+                style="width:200px; height:200px; 
+                       display:block; margin:0 auto 12px;
+                       border-radius:12px;
+                       border:3px solid #7C3AED;"
+            />
+            <a 
+                id="qr-download" 
+                href="#" 
+                download="QR_Code.png" 
+                class="qr-download-btn"
+                style="display:inline-block; 
+                       padding:10px 20px;
+                       background:rgba(124,58,237,.2);
+                       border:1px solid #7C3AED;
+                       color:#a78bfa; border-radius:99px;
+                       text-decoration:none;
+                       font-size:.85rem; font-weight:600;">
+                ⬇️ Download QR Code
+            </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="history-page" class="page">
+      <div class="auth-card card">
+        <div class="section-head">
+          <h2>Your bookings</h2>
+          <p>Track your event history and QR access.</p>
+        </div>
+        <div id="history-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="assistant-page" class="page">
+      <div class="assistant-card card">
+        <div class="section-head">
+          <h2>AI Assistant</h2>
+          <p>Ask about events, tickets, speakers, and venue details.</p>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn" data-message="Tell me about the upcoming events">Events Info</button>
+          <button class="qa-btn" data-message="What are the ticket prices?">Ticket Prices</button>
+          <button class="qa-btn" data-message="Give me venue details">Venue Details</button>
+          <button class="qa-btn" data-message="Who are the speakers?">Speakers</button>
+          <button class="qa-btn" data-message="How does QR check-in work?">Check-In Help</button>
+          <button class="qa-btn" data-message="How can I contact EventHub?">Contact</button>
+        </div>
+        <div id="assistant-messages" class="assistant-messages"></div>
+        <div class="assistant-input-row">
+          <input id="assistant-input" placeholder="Ask EventHub anything..." />
+          <button id="assistant-send" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-page" class="page">
+      <div class="auth-card card">
+        <div class="section-head">
+          <h2>Contact EventHub</h2>
+          <p>We would love to help with your next event experience.</p>
+        </div>
+        <form id="contact-form" class="form-stack">
+          <input type="text" id="contact-name" placeholder="Full Name" required />
+          <input type="email" id="contact-email" placeholder="Email" required />
+          <textarea id="contact-message" rows="5" placeholder="Your message" required></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+        <div id="contact-message-box" class="message"></div>
+        <div class="contact-details">
+          <p><strong>Email:</strong> events@eventhub.com</p>
+          <p><strong>Phone:</strong> +91 98765 43210</p>
+          <p><strong>Address:</strong> TechHub Convention Center, Bangalore</p>
+        </div>
+        <div class="map-placeholder">Google Maps Placeholder</div>
+      </div>
+    </section>
+
+    <section id="admin-page" class="page">
+      <div class="auth-card card">
+        <div class="section-head">
+          <h2>Admin Dashboard</h2>
+          <p>Secure access for team operations.</p>
+        </div>
+        <form id="admin-form" class="form-stack inline-form">
+          <input type="password" id="admin-password" placeholder="Admin password" required />
+          <button class="btn btn-primary" type="submit">Open Dashboard</button>
+        </form>
+        <div id="admin-result" class="message"></div>
+        <div id="admin-stats" class="admin-grid"></div>
+        <div id="admin-registrations" class="stack"></div>
+        <div id="admin-contacts" class="stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+  <footer style="text-align:center; padding:24px 16px 40px; color:#9ca3af; font-size:0.95rem;">
+    <p>Powered by <strong>Gemma 3 via Ollama</strong></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[
+  {
+    "booking_id": "EHB1BC25E",
+    "name": "Rahul",
+    "email": "rahul123@gmail.com",
+    "phone": "8659742315",
+    "event": "Tech Innovation Summit 2026",
+    "ticket_type": "VIP",
+    "price": 1000,
+    "qr_url": null,
+    "checked_in": true,
+    "registered_at": "2026-07-10 11:14:49",
+    "checked_in_at": "2026-07-10 11:16:49"
+  },
+  {
+    "booking_id": "EHF107900",
+    "name": "Vinay",
+    "email": "vinay000@gmail.com",
+    "phone": "536498213",
+    "event": "AI & Data Science Workshop",
+    "ticket_type": "VIP",
+    "price": 1000,
+    "qr_url": null,
+    "checked_in": false,
+    "registered_at": "2026-07-28 10:22:51"
+  }
+]
